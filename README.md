@@ -1,31 +1,20 @@
-<div align="center">
+# Interview Panel
 
-# 🎬 The Interview Panel
+A swarm of five agents that go over a CV and a job description the way a hiring panel would. Each agent hands the interview to the next one directly, and the Panel Lead writes the debrief at the end. It uses LangGraph Swarm and runs on a local Ollama model (`qwen2.5:3b`) by default.
 
-**A five-agent swarm that runs a job interview. The specialists hand the interview to each other, and the Panel Lead writes the debrief.**
+Python 3.10+. No API key is needed unless you pick a hosted model.
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&labelColor=141C33)
-![Framework](https://img.shields.io/badge/Framework-LangGraph%20Swarm-4FD1C5?style=flat-square&labelColor=141C33)
-![Model](https://img.shields.io/badge/Model-qwen2.5%3A3b%20on%20Ollama-F5B942?style=flat-square&labelColor=141C33)
-![Agents](https://img.shields.io/badge/Agents-5-A78BFA?style=flat-square&labelColor=141C33)
-![API key](https://img.shields.io/badge/API%20key-Optional-F472B6?style=flat-square&labelColor=141C33)
-![Tests](https://img.shields.io/badge/tests-11%20passing-3DDC97?style=flat-square&labelColor=141C33)
-
-</div>
-
-Give it a CV and a job description. The panel reads the packet the way a real hiring loop would: a recruiter checks fit and seniority, a technical interviewer probes the claims behind the bullet points, a pressure tester goes after the thin parts, and a comp specialist works out the level and the number. The Panel Lead opens the panel, decides who should speak next, and closes it with a hire signal, the risks, the questions to ask next and the offer guidance.
-
-There is no supervisor deciding every step. Every panel member holds handoff tools and passes the interview straight to the colleague whose expertise the packet needs next.
+There is no supervisor in this project. Every agent has handoff tools for the colleagues it is allowed to pass the interview to, and the path through the panel is decided while it runs.
 
 ## How a panel runs
 
 ```mermaid
 flowchart LR
-    P["🎬 Panel Lead<br/>frames the panel,<br/>writes the debrief"]
-    S["🧭 Screener<br/>fit, seniority, gaps"]
-    T["🛠️ Technical Interviewer<br/>depth behind the claims"]
-    R["🧨 Pressure Tester<br/>thin claims, contradictions"]
-    C["💰 Comp and Offer<br/>level, band, negotiation"]
+    P["Panel Lead<br/>frames the panel,<br/>writes the debrief"]
+    S["Screener<br/>fit, seniority, gaps"]
+    T["Technical Interviewer<br/>depth behind the claims"]
+    R["Pressure Tester<br/>thin claims, contradictions"]
+    C["Comp and Offer<br/>level, band, negotiation"]
 
     P --> S
     S --> T
@@ -42,37 +31,37 @@ flowchart LR
     P -.-> C
 ```
 
-Solid lines are the run in the sample below. Dotted lines are the other handoffs each agent is allowed to make: the path is chosen at run time from the packet, not hard-coded.
+Solid lines are the path taken in the sample run below. Dotted lines are the other handoffs an agent is allowed to make.
 
-## The swarm
+## The agents
 
 | Agent | Role | Can hand off to |
 |---|---|---|
-| 🎬 **Panel Lead** (entry) | Frames what the packet has to prove, routes to specialists, writes the final debrief | Screener, Technical, Pressure, Comp |
-| 🧭 **Screener** | Recruiter read: years against the must-haves, seniority against the level, the gaps that decide the screen | Technical, Pressure, Panel Lead |
-| 🛠️ **Technical Interviewer** | Turns each CV claim into the questions that separate real depth from a project the candidate sat near | Pressure, Comp, Panel Lead |
-| 🧨 **Pressure Tester** | Finds the claims that are impressive on the surface and thin underneath, plus the follow-ups that make a vague answer impossible | Technical, Comp, Panel Lead |
-| 💰 **Comp and Offer** | Level the packet supports, the range to open at, the walk-away, and how to handle a competing offer | Panel Lead, Screener |
+| Panel Lead (entry) | Frames what the packet has to prove, routes to the others, writes the final debrief | Screener, Technical, Pressure, Comp |
+| Screener | Recruiter read: years against the must-haves, seniority against the level, gaps | Technical, Pressure, Panel Lead |
+| Technical Interviewer | Turns each CV claim into questions that show whether the depth is real | Pressure, Comp, Panel Lead |
+| Pressure Tester | Finds claims that look strong but are thin, and writes follow-ups for them | Technical, Comp, Panel Lead |
+| Comp and Offer | Level the packet supports, opening range, walk-away, competing offers | Panel Lead, Screener |
 
-Two rules keep the swarm honest:
+Two rules apply:
 
-- **Specialists never talk to each other outside the handoff.** A handoff carries the report the agent just wrote, and control moves at once.
-- **Only the Panel Lead closes.** When a specialist hands the panel back, the Lead either routes it on or writes the debrief.
+- A handoff carries the report the agent just wrote, and control moves right away. Agents do not talk to each other any other way.
+- Only the Panel Lead writes the debrief. When a specialist hands the panel back, the Lead either routes it on or closes.
 
-## What you get back
+## What the debrief contains
 
-| Section | What it covers |
+| Section | Content |
 |---|---|
-| Hire signal | Strong hire / Hire / Lean hire / No hire, with one sentence on why |
-| Strengths | Three claims the panel actually saw in the packet |
-| Risks | What is unproven, what the packet contradicts, what would fail in the first six months |
-| Questions to ask | The sharpest follow-ups for the next round |
-| Offer and level | Level, opening range, walk-away, and how to run the number conversation |
-| Next step | The single next action for the hiring manager |
+| Hire signal | Strong hire, Hire, Lean hire or No hire, with one sentence of reasoning |
+| Strengths | Three claims the panel found in the packet |
+| Risks | What is unproven, what the packet contradicts, what could fail in the first six months |
+| Questions to ask | Follow-ups for the next round |
+| Offer and level | Level, opening range, walk-away, and how to handle the number conversation |
+| Next step | One action for the hiring manager |
 
 ## Quick start
 
-### 1. No model, no key: run the bundled panel
+### 1. Bundled demo, no model and no key
 
 ```bash
 git clone https://github.com/dark0danger/interview-panel-swarm
@@ -80,10 +69,10 @@ cd interview-panel-swarm
 pip install -r requirements.txt
 
 python -m interview_panel --demo            # the debrief
-python -m interview_panel --demo --trace    # every panel member's report
+python -m interview_panel --demo --trace    # every agent's report
 ```
 
-`--demo` uses the `scripted` provider: a deterministic stand-in that replays the bundled panel for the bundled packet. It is a test double, not a language model, and it exists so the swarm can be run, tested and reviewed on any machine in seconds. For a real panel on your own packet, use a real model below.
+`--demo` uses the `scripted` provider. It is not a language model. It replays a fixed panel for the bundled CV and job description, so the swarm wiring can be run and tested on any machine in a few seconds. No real model was run to produce the sample output below. To review a real packet, use one of the options that follow.
 
 ### 2. A local model with Ollama
 
@@ -96,7 +85,7 @@ ollama pull qwen2.5:3b
 python -m interview_panel --cv examples/cv_amira.txt --jd examples/jd_senior_backend.txt --trace
 ```
 
-Ollama is the default provider. `OLLAMA_MODEL` and `OLLAMA_BASE_URL` override the model and the endpoint.
+Ollama is the default provider. Set `OLLAMA_MODEL` and `OLLAMA_BASE_URL` to change the model or the endpoint.
 
 ### 3. Any OpenAI-compatible endpoint
 
@@ -107,11 +96,11 @@ export OPENAI_BASE_URL=...          # optional, for Groq, Together, vLLM, ...
 python -m interview_panel --provider openai --cv my_cv.txt --jd my_jd.txt
 ```
 
-Groq has its own shortcut: `--provider groq` with `OPENAI_API_KEY` set.
+For Groq you can use `--provider groq` with `OPENAI_API_KEY` set.
 
-### In Colab
+### Colab
 
-Open `interview_panel_swarm.ipynb` in Colab and run the cells. It clones this repo, installs the requirements, pulls `qwen2.5:3b` through Ollama and runs the panel.
+Open `interview_panel_swarm.ipynb` in Colab and run the cells. The notebook clones this repo, installs the requirements, pulls `qwen2.5:3b` through Ollama and runs the panel.
 
 ## Usage
 
@@ -130,9 +119,11 @@ print(" -> ".join(result["handoff_path"]))
 print(result["debrief"])
 ```
 
-`run_panel` returns the message list, the handoff path, each panel member's report, and the debrief with its author.
+`run_panel` returns the message list, the handoff path, each agent's report, and the debrief with its author.
 
 ## Sample run
+
+This is the output of the scripted demo, so the handoff path and the text are fixed.
 
 ```
 $ python -m interview_panel --demo
@@ -179,18 +170,18 @@ NEXT STEP: book the technical deep dive with the on-call scenario as the first q
 ask her to confirm the remote-EU or Cairo expectation in writing before the panel meets again.
 ```
 
-The `--trace` run prints all six reports in order, so you can watch the handoffs as they happen.
+`--trace` prints all six reports in order, so you can follow the handoffs.
 
-## Why a swarm and not a supervisor
+## Swarm instead of supervisor
 
-A supervisor pipeline runs the same agents in the same order every time. This panel routes on what the packet needs:
+A supervisor pipeline runs the same agents in the same order each time. Here the route depends on the packet:
 
 - The Screener can skip the technical round and hand a thin packet back to the Lead.
-- The Technical Interviewer hands straight to Comp when the CV clears the bar, without a review step in between.
-- The Pressure Tester can send the panel back to Technical for a second question set.
-- The Panel Lead decides after every report whether the panel is done.
+- The Technical Interviewer can go straight to Comp when the CV clears the bar.
+- The Pressure Tester can send the panel back to Technical for a second set of questions.
+- After every report, the Panel Lead decides whether the panel is finished.
 
-The handoff graph is data (`hands_off_to` in `interview_panel/prompts.py`), so the topology can be changed without touching the graph code.
+The handoff graph is plain data (`hands_off_to` in `interview_panel/prompts.py`), so you can change the topology without touching the graph code.
 
 ## Project structure
 
@@ -201,7 +192,7 @@ The handoff graph is data (`hands_off_to` in `interview_panel/prompts.py`), so t
 │   ├── agents.py         # one ReAct agent per role, with its handoff tools
 │   ├── graph.py          # create_swarm(...).compile() and the run trace
 │   ├── models.py         # providers: ollama, openai-compatible, scripted
-│   ├── scripted.py       # the canned panel the scripted provider replays
+│   ├── scripted.py       # the fixed panel the scripted provider replays
 │   ├── cli.py            # python -m interview_panel
 │   └── __main__.py
 ├── examples/
@@ -223,9 +214,9 @@ The handoff graph is data (`hands_off_to` in `interview_panel/prompts.py`), so t
 pytest -q
 ```
 
-11 tests. They cover the handoff path, the debrief headings, the topology (every agent is reachable, nobody hands off to themselves), rejection of a handoff outside the topology, the prompt wiring, and the CLI end to end with no model and no API key. CI runs them on Python 3.10, 3.11 and 3.12, then runs the panel itself.
+There are 11 tests. They check the handoff path, the debrief headings, the topology (every agent is reachable and none hands off to itself), that a handoff outside the topology is rejected, the prompt wiring, and the CLI end to end with no model and no API key. CI runs them on Python 3.10, 3.11 and 3.12, then runs the demo panel.
 
-## Tech stack
+## Stack
 
 | Layer | Tool |
 |---|---|
@@ -238,10 +229,11 @@ pytest -q
 
 ## Limits
 
-- The panel writes hiring input, not hiring decisions. It is a structured second read of a packet, and it says "not in the packet" when the packet is silent instead of filling the gap.
-- The `scripted` provider replays a fixed panel. Use it to check the wiring and to demo the flow, never to judge a real candidate.
-- A local 3B model is uneven at arithmetic on comp bands. Check any number before it reaches a candidate.
+- The output is input for a hiring decision, not the decision. The agents are told to write "not in the packet" when the packet is silent instead of guessing.
+- The `scripted` provider replays a fixed panel. Use it to check the wiring or show the flow, not to judge a real candidate.
+- A local 3B model is unreliable at arithmetic on comp bands. Check any number before it goes to a candidate.
+- The real-model path (Ollama) has not been run end to end yet. Only the swarm wiring was tested, with the scripted provider.
 
 ## Credits
 
-Built as a multi-agent systems lab on top of LangGraph Swarm and Ollama.
+Written as a multi-agent systems lab on top of LangGraph Swarm and Ollama.

@@ -1,0 +1,23 @@
+CANDIDATE: Amira Hassan
+LOCATION: Cairo, Egypt (open to remote, CET +/- 1)
+EXPERIENCE: 4 years backend engineering
+
+WORK
+- PayLink (Cairo), Backend Engineer, 2023-2026
+  - Built a ledger reconciliation service in Python (FastAPI, Postgres) processing 1.2M transactions/day.
+  - Introduced Kafka between the payments API and the ledger, cutting reconciliation lag from 6 hours to 4 minutes.
+  - Led a 3-person squad through the merchant payout rewrite; shipped in 9 weeks.
+- Nile Systems (Cairo), Junior Backend Engineer, 2022-2023
+  - Maintained a Django monolith and moved 40% of read traffic to a Redis cache.
+
+SKILLS
+Python, FastAPI, Django, Postgres, Kafka, Redis, Docker, AWS (ECS, RDS), GitHub Actions.
+No production Kubernetes. No formal on-call rotation (team of 6, informal paging).
+
+EDUCATION
+BSc Computer Engineering, Cairo University, 2021.
+
+NOTES
+- Wants a senior role with more system design ownership.
+- Currently 18,000 EGP/month. Expects "market rate for senior backend in Cairo or remote EU".
+- Has a competing offer in process, final stage, with a local bank.

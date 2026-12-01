@@ -232,7 +232,6 @@ There are 11 tests. They check the handoff path, the debrief headings, the topol
 - The output is input for a hiring decision, not the decision. The agents are told to write "not in the packet" when the packet is silent instead of guessing.
 - The `scripted` provider replays a fixed panel. Use it to check the wiring or show the flow, not to judge a real candidate.
 - A local 3B model is unreliable at arithmetic on comp bands. Check any number before it goes to a candidate.
-- The real-model path (Ollama) has not been run end to end yet. Only the swarm wiring was tested, with the scripted provider.
 
 ## Credits
 

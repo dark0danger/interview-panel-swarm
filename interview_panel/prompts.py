@@ -10,7 +10,6 @@ from typing import Dict, Tuple
 class AgentSpec:
     name: str
     title: str
-    emoji: str
     focus: str
     brief: str
     hands_off_to: Tuple[str, ...]
@@ -20,8 +19,7 @@ AGENTS: Tuple[AgentSpec, ...] = (
     AgentSpec(
         name="panel_lead",
         title="Panel Lead",
-        emoji="🎬",
-        focus="Frames the panel, keeps it honest and writes the final debrief",
+        focus="Frames the panel, keeps it on track and writes the final debrief",
         brief=(
             "You own the interview. Open by naming what this packet has to prove: the gap between "
             "the CV and the job description, and the two claims that need the most evidence. Then "
@@ -44,7 +42,6 @@ AGENTS: Tuple[AgentSpec, ...] = (
     AgentSpec(
         name="screener",
         title="Screener",
-        emoji="🧭",
         focus="Recruiter read: fit against the job description, seniority, must-haves and gaps",
         brief=(
             "Read the CV against the job description the way a recruiter would before the first "
@@ -58,7 +55,6 @@ AGENTS: Tuple[AgentSpec, ...] = (
     AgentSpec(
         name="technical",
         title="Technical Interviewer",
-        emoji="🛠️",
         focus="Probes the engineering depth behind the CV's claims and designs the technical round",
         brief=(
             "You run the technical deep dive. Start from the specific systems and numbers in the "
@@ -73,7 +69,6 @@ AGENTS: Tuple[AgentSpec, ...] = (
     AgentSpec(
         name="pressure",
         title="Pressure Tester",
-        emoji="🧨",
         focus="Finds the claims that need proof, the contradictions, and the questions that expose hand-waving",
         brief=(
             "You test the packet under pressure. Find the claims that are impressive on the surface "
@@ -88,7 +83,6 @@ AGENTS: Tuple[AgentSpec, ...] = (
     AgentSpec(
         name="comp",
         title="Comp and Offer",
-        emoji="💰",
         focus="Level, band, competing offers and how to run the number conversation",
         brief=(
             "You handle everything after the technical bar is cleared: the level this packet "

@@ -149,3 +149,4 @@ DEMO_SCRIPT: Dict[str, List[Dict[str, Any]]] = {
         }
     ],
 }
+

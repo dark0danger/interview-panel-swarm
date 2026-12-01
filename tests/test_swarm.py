@@ -86,3 +86,4 @@ def test_demo_script_only_uses_allowed_handoffs():
             target = step.get("handoff")
             if target:
                 assert target in topology[role], f"{role} cannot hand off to {target}"
+

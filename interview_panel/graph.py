@@ -70,3 +70,4 @@ def run_panel(
         "debrief": reports[-1]["content"] if reports else "",
         "debrief_author": reports[-1]["agent"] if reports else "",
     }
+

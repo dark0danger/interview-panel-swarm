@@ -138,3 +138,4 @@ def build_model(provider: str | None = None, *, temperature: float = 0.4) -> Bas
     raise SystemExit(
         f"Unknown provider {provider!r}. Use one of: ollama, openai, groq, compatible, scripted."
     )
+

@@ -41,3 +41,4 @@ def test_missing_inputs_are_reported():
     result = run_cli()
     assert result.returncode != 0
     assert "--cv" in result.stderr
+

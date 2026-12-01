@@ -19,3 +19,4 @@ NICE TO HAVE
 
 HIRING PROCESS
 Screening call, technical deep dive, system design, panel debrief, offer.
+

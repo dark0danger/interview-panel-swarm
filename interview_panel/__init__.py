@@ -10,3 +10,4 @@ from interview_panel.models import build_model
 
 __all__ = ["AGENTS", "ENTRY_AGENT", "build_model", "build_swarm", "run_panel"]
 __version__ = "0.1.0"
+

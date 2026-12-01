@@ -145,3 +145,4 @@ def system_prompt(spec: AgentSpec, packet: str) -> str:
         f"{spec.brief}\n\n"
         f"{SHARED_RULES}\n"
     )
+

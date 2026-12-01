@@ -3,3 +3,4 @@ langgraph-swarm==0.1.0
 langchain-core==1.7.7
 langchain-ollama>=0.3
 pytest>=8
+

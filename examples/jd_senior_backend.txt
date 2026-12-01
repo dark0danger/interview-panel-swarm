@@ -1,0 +1,21 @@
+ROLE: Senior Backend Engineer, Payments Platform
+COMPANY: Northwind Pay, remote-first within EU hours, Berlin HQ
+LEVEL: Senior (IC4), reports to the Payments Platform lead
+
+WHAT YOU WILL DO
+- Own services in the payments ledger and payout pipeline (Python, Postgres, Kafka).
+- Design for idempotency, exactly-once-ish delivery and reconciliation at 5-10M transactions/day.
+- Join a 24/7 on-call rotation, one week in six, for payment-critical services.
+- Mentor two mid-level engineers and review designs across the platform team.
+
+MUST HAVE
+- 5+ years backend engineering, at least 2 of them in payments, ledger or financial systems.
+- Strong Python and SQL; event-driven systems (Kafka or similar) in production.
+- Experience running services on call, including incident response and postmortems.
+
+NICE TO HAVE
+- Kubernetes in production, Terraform, multi-region failover.
+- Experience with reconciliation and settlement reporting.
+
+HIRING PROCESS
+Screening call, technical deep dive, system design, panel debrief, offer.
